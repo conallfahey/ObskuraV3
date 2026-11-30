@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
-const files = ["index.html", "works.html", "team.html", "socials.html", "case-studies.html"];
+const files = ["index.html", "works.html", "team.html", "socials.html", "case-studies.html", "brand-guide.html"];
 const routes = new Map(files.map(file => [file === "index.html" ? "/" : `/${file.slice(0, -5)}`, file]));
 let checked = 0;
 for (const file of files) {
@@ -13,9 +13,14 @@ for (const file of files) {
   assert(!/(?:index|works|team|socials)-concept-v5\.html|social-cases-v5\.html/.test(html), `${file}: old preview URL`);
   assert(html.includes('href="https://obskura.us'), `${file}: missing canonical`);
   const menu = html.match(/<div class="mainmenuUzi">([\s\S]*?)<\/div>/)?.[1];
-  assert(menu?.includes(">Works</a>"), `${file}: missing Works navigation`);
-  assert(!menu.includes("Case studies"), `${file}: unexpected menu item`);
-  assert(html.includes('href="https://www.youtube.com/@obskurastudios"'), `${file}: missing YouTube`);
+  if (file === "brand-guide.html") {
+    assert(html.includes('aria-label="Guide chapters"'), `${file}: missing guide navigation`);
+    assert(html.includes('id="eyebrow"'), `${file}: missing H1 eyebrow guide`);
+  } else {
+    assert(menu?.includes(">Works</a>"), `${file}: missing Works navigation`);
+    assert(!menu.includes("Case studies"), `${file}: unexpected menu item`);
+    assert(html.includes('href="https://www.youtube.com/@obskurastudios"'), `${file}: missing YouTube`);
+  }
   for (const match of html.matchAll(/\b(?:src|href|poster|data-src)=["']([^"']+)["']/g)) {
     const value = match[1].replaceAll("&amp;", "&");
     if (/^(?:[a-z]+:|\/\/|#)/i.test(value)) continue;

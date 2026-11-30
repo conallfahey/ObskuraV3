@@ -1,0 +1,27 @@
+/* Obskura V5 / digital design tokens. Keep supplied logo artwork unchanged. */
+:root {
+  --paper: #ece9e1;
+  --ink: #151613;
+  --red: #d74220;
+  --blue: #3189b5;
+  --yellow: #f4ce48;
+  --logo-red: #ed5035;
+  --muted: #696b63;
+  --line: #c7c5bc;
+  --optical-logo-ink: #232121;
+  --font-primary: 'Overused Grotesk', sans-serif;
+  --font-editorial: 'GT Alpina Light Italic', serif;
+  --font-label: 'Sohne Mono Light', monospace;
+  --font-os: 'Manufacturing Consent', serif;
+  --display-tracking: -.077em;
+  --nav-height: 85px;
+  --nav-title-size: 28px;
+  --h1-strip-width: 49.5%;
+  --h1-strip-height: clamp(6.6px, 1.155vw, 16.5px);
+  --logo-spin-duration: 18s;
+}
+@media (max-width: 600px) {
+  :root { --nav-height: 68px; --nav-title-size: 25px; }
+}
+/* H1 strip: blue / action red / yellow, equal thirds, left aligned above the title. */
+/* Font-family names identify the source typefaces; load your licensed font files. */
