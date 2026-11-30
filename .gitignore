@@ -6,3 +6,5 @@ dist/
 .env.*
 .dev.vars*
 tmp/
+assets/brand/downloads/
+assets/brand/obskura-brand-kit.zip

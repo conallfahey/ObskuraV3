@@ -1,0 +1,27 @@
+{
+  "name": "Obskura V5",
+  "colors": {
+    "paper": "#ECE9E1",
+    "charcoal": "#151613",
+    "actionRed": "#D74220",
+    "blue": "#3189B5",
+    "yellow": "#F4CE48",
+    "digitalDotRed": "#ED5035",
+    "mutedText": "#696B63",
+    "hairline": "#C7C5BC",
+    "opticalLogoInk": "#232121"
+  },
+  "h1Eyebrow": {
+    "order": ["#3189B5", "#D74220", "#F4CE48"],
+    "blocks": "Three equal widths",
+    "width": "49.5% of the heading box",
+    "placement": "Left aligned, above the H1"
+  },
+  "fonts": {
+    "primary": "Overused Grotesk",
+    "editorial": "GT Alpina Light Italic",
+    "labels": "Sohne Mono Light",
+    "decorativeOS": "Manufacturing Consent"
+  },
+  "artwork": "Preserve the original logo artwork colors. These values describe digital UI and graphics."
+}

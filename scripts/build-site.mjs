@@ -1,6 +1,7 @@
 import { copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import "./build-brand-assets.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = path.resolve(root, "dist");
@@ -133,6 +134,12 @@ await writeFile(path.join(output, "_headers"), `/*
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+/assets/brand/downloads/*
+  Content-Disposition: attachment
+
+/assets/brand/obskura-brand-kit.zip
+  Content-Disposition: attachment; filename="obskura-brand-kit.zip"
 `);
 await writeFile(path.join(output, "404.html"), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found — Obskura</title><style>@font-face{font-family:Grotesk;src:url('/fonts/overused-grotesk/OverusedGrotesk-Medium.woff');font-weight:500}body{margin:0;padding:8vw;background:#ece9e1;color:#151613;font:500 24px Grotesk,Arial,sans-serif}h1{font-size:clamp(64px,12vw,180px);letter-spacing:-.077em;margin:12vh 0 30px;line-height:1}a{color:inherit;text-underline-offset:8px}.bar{display:flex;width:180px;height:8px}.bar i{flex:1;background:#3189b5}.bar i:nth-child(2){background:#ed5035}.bar i:nth-child(3){background:#f4ce48}</style><div class="bar"><i></i><i></i><i></i></div><h1>Nothing here.</h1><a href="/">Back to Obskura ↗</a></html>`);
 await writeFile(path.join(output, "robots.txt"), "User-agent: *\nAllow: /\nSitemap: https://obskura.us/sitemap.xml\n");
