@@ -718,6 +718,16 @@ dialog#mobile-menu{width:100%;max-width:none;height:100dvh;max-height:none;inset
 #mobile-menu .mainmenuUzi__item:before{letter-spacing:0}
 #mobile-menu .socials-sidemenu a{font-size:clamp(24px,2.2vw,34px)!important;line-height:1.15;letter-spacing:-.045em}
 #mobile-menu .socials-sidemenu .footer-social-icon{width:22px;height:22px;margin-right:8px}
+@media screen and (min-width: 53em) {
+  #mobile-menu .menuUzi__item--5,
+  #mobile-menu .menuUzi__item--5 .menuUzi__item-inner {
+    width: 100%;
+  }
+  #mobile-menu .socials-sidemenu {
+    margin: 0;
+    padding: 0;
+  }
+}
 #mobile-menu .menuUzi .menuUzi__item-hoverlink{font-size:clamp(44px,5vw,90px)!important;line-height:1;padding:.1em .2em}
 #mobile-menu .label{font-family:Mono,monospace}
 #mobile-menu .mainmenuUzi__item-inner img{object-fit:contain}
