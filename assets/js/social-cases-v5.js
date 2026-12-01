@@ -7,9 +7,21 @@
     dialog.addEventListener('close',()=>{document.body.style.overflow='';if(dialog===player){video.pause();video.removeAttribute('src');video.load();}});
     dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close();});
   });
+  function openPost({src, title, poster}) {
+    document.querySelector('#case-video-title').textContent = title;
+    video.src = src;
+    video.poster = poster;
+    video.setAttribute('aria-label', title);
+    open(player);
+    video.play().catch(() => {});
+  }
   document.querySelectorAll('[data-post]').forEach(button=>button.addEventListener('click',()=>{
-    const post=window.obskuraCasePosts[button.dataset.post];document.querySelector('#case-video-title').textContent=post.title;
-    video.src=post.src;video.poster=post.poster;video.setAttribute('aria-label',post.title);open(player);video.play().catch(()=>{});
+    openPost(window.obskuraCasePosts[button.dataset.post]);
+  }));
+  document.querySelectorAll('a[data-strategy-clip]').forEach(link => link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openPost({src: link.href, title: link.dataset.strategyClip, poster: link.querySelector('img').src});
   }));
   document.addEventListener('obskura:afterhours',()=>{const game=document.querySelector('#after-hours');if(!game.open){open(game);game.dispatchEvent(new Event('afterhours:open'));}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();});

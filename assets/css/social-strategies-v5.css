@@ -1,0 +1,152 @@
+.strategy-hero {
+  padding-block: clamp(52px, 7vw, 110px) clamp(40px, 6vw, 88px);
+}
+
+.strategy-hero .social-colorstrip {
+  width: min(42vw, 390px);
+}
+
+.strategy-hero h1 {
+  font-size: clamp(64px, 12vw, 186px);
+  letter-spacing: -.077em;
+  line-height: .9;
+  margin-block: .15em .2em;
+}
+
+.strategy-hero h1 em {
+  letter-spacing: -.05em;
+}
+
+.strategy-hero .cs-lead {
+  max-width: 29em;
+}
+
+.strategy-hero-stills {
+  display: none;
+}
+
+@media (min-width: 1050px) {
+  .strategy-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .strategy-hero-stills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding-block: 18px;
+  }
+
+  .strategy-hero-stills img {
+    aspect-ratio: 9 / 16;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .strategy-hero-stills img:first-child {
+    translate: 0 -16px;
+  }
+
+  .strategy-hero-stills img:last-child {
+    translate: 0 16px;
+  }
+
+  .strategy-hero .cs-jumps {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
+
+.strategy-topic {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(38px, 5.4vw, 80px);
+  scroll-margin-top: 85px;
+}
+
+.strategy-heading {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: end;
+  gap: 18px 5vw;
+  margin-bottom: 28px;
+}
+
+.strategy-heading h2 {
+  font-size: clamp(34px, 5.7vw, 88px);
+  font-weight: 500;
+  letter-spacing: -.062em;
+  line-height: .97;
+}
+
+.strategy-heading p {
+  color: var(--muted);
+  max-width: 32em;
+}
+
+.strategy-clips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px clamp(12px, 2vw, 30px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.strategy-clip {
+  display: grid;
+  gap: 10px;
+  position: relative;
+}
+
+.strategy-clip .cs-video {
+  aspect-ratio: 3 / 4;
+}
+
+.strategy-clip:hover img {
+  transform: scale(1.035);
+}
+
+.strategy-clip strong {
+  font-size: clamp(15px, 1.6vw, 23px);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+
+.strategy-topic .cs-more .strategy-clips {
+  padding-block: 12px 24px;
+}
+
+.strategy-contact {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 600px) {
+  .strategy-hero h1 {
+    font-size: clamp(52px, 13.5vw, 80px);
+  }
+
+  .strategy-heading {
+    grid-template-columns: 1fr;
+    margin-bottom: 22px;
+  }
+
+  .strategy-clips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .strategy-topic {
+    scroll-margin-top: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strategy-clip:hover img {
+    transform: none;
+  }
+}

@@ -10,3 +10,13 @@
 @media(prefers-reduced-motion:reduce){.socials-page.motion-ready .social-reveal{opacity:1;transform:none;transition:none}}
 
 .social-slate img{align-self:center;object-position:center;filter:brightness(0) invert(1)}.social-clients li{display:flex;align-items:center;justify-content:center}.social-clients img{object-position:center}
+
+.social-work-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
+.social-work-note .social-pill {
+  margin-top: 0;
+}

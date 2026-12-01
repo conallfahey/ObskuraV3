@@ -12,6 +12,7 @@ const pages = [
   ["team-concept-v5.html", "team.html", "/team"],
   ["socials-concept-v5.html", "socials.html", "/socials"],
   ["social-cases-v5.html", "case-studies.html", "/case-studies"],
+  ["social-strategies-v5.html", "strategies.html", "/strategies"],
   ["brand-guide.html", "brand-guide.html", "/brand-guide"],
 ];
 const routes = new Map(pages.map(([source, , route]) => [source, route]));

@@ -5,12 +5,12 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
-const files = ["index.html", "works.html", "team.html", "socials.html", "case-studies.html", "brand-guide.html"];
+const files = ["index.html", "works.html", "team.html", "socials.html", "case-studies.html", "strategies.html", "brand-guide.html"];
 const routes = new Map(files.map(file => [file === "index.html" ? "/" : `/${file.slice(0, -5)}`, file]));
 let checked = 0;
 for (const file of files) {
   const html = await readFile(path.join(root, file), "utf8");
-  assert(!/(?:index|works|team|socials)-concept-v5\.html|social-cases-v5\.html/.test(html), `${file}: old preview URL`);
+  assert(!/(?:index|works|team|socials)-concept-v5\.html|social-(?:cases|strategies)-v5\.html/.test(html), `${file}: old preview URL`);
   assert(html.includes('href="https://obskura.us'), `${file}: missing canonical`);
   const menu = html.match(/<div class="mainmenuUzi">([\s\S]*?)<\/div>/)?.[1];
   if (file === "brand-guide.html") {
