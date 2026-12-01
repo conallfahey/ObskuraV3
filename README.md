@@ -9,4 +9,4 @@ npm run check
 npm run preview
 ```
 
-The existing root HTML remains the GitHub Pages site for **obskurastudios.com**.
+**obskurastudios.com** publishes the same v5 source through GitHub Pages. The workflow builds from `main` using Git LFS media and packages the output for GitHub Pages routing. The legacy root HTML remains in the repository as source history.

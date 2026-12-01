@@ -6,10 +6,12 @@ import vm from "node:vm";
 
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
 const files = ["index.html", "works.html", "team.html", "socials.html", "case-studies.html", "strategies.html", "brand-guide.html"];
-const routes = new Map(files.map(file => [file === "index.html" ? "/" : `/${file.slice(0, -5)}`, file]));
+const githubPages = process.argv.includes("--github-pages");
+const pagePath = file => githubPages && file !== "index.html" ? `${file.slice(0, -5)}/index.html` : file;
+const routes = new Map(files.map(file => [file === "index.html" ? "/" : `/${file.slice(0, -5)}${githubPages ? "/" : ""}`, pagePath(file)]));
 let checked = 0;
 for (const file of files) {
-  const html = await readFile(path.join(root, file), "utf8");
+  const html = await readFile(path.join(root, pagePath(file)), "utf8");
   assert(!/(?:index|works|team|socials)-concept-v5\.html|social-(?:cases|strategies)-v5\.html/.test(html), `${file}: old preview URL`);
   assert(html.includes('href="https://obskura.us'), `${file}: missing canonical`);
   const menu = html.match(/<div class="mainmenuUzi">([\s\S]*?)<\/div>/)?.[1];
@@ -25,6 +27,7 @@ for (const file of files) {
     const value = match[1].replaceAll("&amp;", "&");
     if (/^(?:[a-z]+:|\/\/|#)/i.test(value)) continue;
     const clean = decodeURIComponent(value.split(/[?#]/)[0]);
+    if (githubPages) assert(clean.startsWith("/"), `${file}: relative URL on GitHub Pages: ${value}`);
     const relative = clean.startsWith("/") ? clean.slice(1) : clean;
     const asset = routes.get(clean) ?? (relative || "index.html");
     assert((await stat(path.join(root, asset))).isFile(), `${file}: missing ${value}`);
