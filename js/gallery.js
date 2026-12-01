@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded', function() {
   gsap.registerPlugin(ScrollTrigger);
   
   // Elements
+  const fallbackPhoto = 'img/photo/BobMosesElectricForest.webp';
   const galleryGrid = document.querySelector('.gallery-grid');
   const shuffledPhotos = [...galleryGrid.querySelectorAll('.gallery-item')];
   for (let i = shuffledPhotos.length - 1; i > 0; i--) {
@@ -103,7 +104,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Fallback to a placeholder if the image URL is empty or invalid
     if (!imgSrc || imgSrc === 'none') {
-      imgSrc = 'assets/images/BOBM.jpg'; // Default fallback image
+      imgSrc = fallbackPhoto;
     }
     
     const title = item.querySelector('.gallery-item-caption h3').textContent;
@@ -130,7 +131,8 @@ document.addEventListener('DOMContentLoaded', function() {
     lightboxImg.onerror = function() {
       // Image failed to load, use fallback
       console.log('Image failed to load, using fallback');
-      lightboxImg.src = 'assets/images/BOBM.jpg';
+      lightboxImg.onerror = null;
+      lightboxImg.src = fallbackPhoto;
     };
     
     lightboxCaptionTitle.textContent = title;
@@ -235,7 +237,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const bgImage = imgInner.style.backgroundImage;
         if (!bgImage || bgImage === 'none') {
           // Set a fallback background image if none exists
-          imgInner.style.backgroundImage = 'url("assets/images/BOBM.jpg")';
+          imgInner.style.backgroundImage = `url("${fallbackPhoto}")`;
           console.warn('Added fallback image to gallery item');
         }
       }
