@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
-const files = ["index.html", "works.html", "team.html", "socials.html", "case-studies.html", "strategies.html", "brand-guide.html"];
+const files = ["index.html", "works.html", "team.html", "socials.html", "case-studies.html", "strategies.html", "brand-guide.html", "proposal-template.html"];
 const githubPages = process.argv.includes("--github-pages");
 const pagePath = file => githubPages && file !== "index.html" ? `${file.slice(0, -5)}/index.html` : file;
 const routes = new Map(files.map(file => [file === "index.html" ? "/" : `/${file.slice(0, -5)}${githubPages ? "/" : ""}`, pagePath(file)]));
@@ -18,6 +18,9 @@ for (const file of files) {
   if (file === "brand-guide.html") {
     assert(html.includes('aria-label="Guide chapters"'), `${file}: missing guide navigation`);
     assert(html.includes('id="eyebrow"'), `${file}: missing H1 eyebrow guide`);
+  } else if (file === "proposal-template.html") {
+    assert(html.includes('id="print-proposal"'), `${file}: missing print action`);
+    assert.equal([...html.matchAll(/<section class="sheet"/g)].length, 3, `${file}: expected three proposal sheets`);
   } else {
     assert(menu?.includes(">Works</a>"), `${file}: missing Works navigation`);
     assert(!menu.includes("Case studies"), `${file}: unexpected menu item`);
