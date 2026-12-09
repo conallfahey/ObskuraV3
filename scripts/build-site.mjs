@@ -13,7 +13,7 @@ const pages = [
   ["socials-concept-v5.html", "socials.html", "/socials"],
   ["social-cases-v5.html", "case-studies.html", "/case-studies"],
   ["social-strategies-v5.html", "strategies.html", "/strategies"],
-  ["brand-guide.html", "brand-guide.html", "/brand-guide"],
+  ["brand-bible.html", "brand-bible.html", "/brand-bible"],
   ["proposal-template.html", "proposal-template.html", "/proposal-template"],
 ];
 const routes = new Map(pages.map(([source, , route]) => [source, route]));
@@ -120,6 +120,7 @@ for (const [source, filename, route] of pages) {
 if (missing.size) throw new Error(`Missing production assets:\n${[...missing].join("\n")}`);
 
 const redirects = [...pages.map(([source, , route]) => `/${source} ${route} 301`),
+  "/brand-guide /brand-bible 301", "/brand-guide/ /brand-bible 301", "/brand-guide.html /brand-bible 301",
   "/index / 301", "/work /works 301", "/gallery /#archive 301", "/gallery.html /#archive 301",
   "/contact /#getintouch 301", "/contact.html /#getintouch 301", "/about /team 301",
 ].join("\n") + "\n";

@@ -53,7 +53,7 @@ The Vimeo hero and YouTube embeds remain with their existing hosts. Local projec
 | `socials-concept-v5.html` | `/socials` |
 | `social-cases-v5.html` | `/case-studies` |
 | `social-strategies-v5.html` | `/strategies` |
-| `brand-guide.html` | `/brand-guide` |
+| `brand-bible.html` | `/brand-bible` |
 
 Old concept URLs redirect to their published routes. Gallery and contact links redirect to the relevant homepage sections. Unknown routes return the branded 404 page.
 

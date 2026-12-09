@@ -185,10 +185,10 @@
     .poster-hello em{display:block;border-bottom:1px solid;padding-bottom:5px}
     .poster-hello .arrow{align-self:end;font-size:38px;margin-bottom:10px}
     .poster-hello:hover .arrow{transform:translate(4px,-4px)}
-    .poster-stamp{grid-column:span 3;position:relative;min-height:200px;overflow:hidden;border-right:1px solid var(--poster-line)}
+    .poster-stamp{grid-column:span 3;position:relative;min-height:200px;overflow:hidden}
     .poster-stamp img{position:absolute;object-fit:contain;width:clamp(80px,10vw,165px);height:auto;left:calc(50% - clamp(40px,5vw,82.5px));top:10%;filter:brightness(0);transform:rotate(-15deg)}
     .poster-stamp img:nth-child(2){top:27%;transform:rotate(0)}.poster-stamp img:nth-child(3){top:44%;transform:rotate(15deg)}
-    .poster-out{grid-column:span 9;font-size:clamp(55px,11.8vw,195px);display:flex;align-items:center;padding-left:22px}
+    .poster-out{grid-column:span 9;font-size:clamp(48px,10.8vw,180px);display:flex;align-items:center;border-right:1px solid var(--poster-line)}
     .poster-contact{grid-column:span 5;border-right:1px solid var(--poster-line);display:flex;flex-direction:column;justify-content:center;padding:25px 22px;gap:10px}
     .poster-contact-title{font-size:clamp(32px,4.3vw,66px);font-weight:800;line-height:1;letter-spacing:-.045em;display:flex;justify-content:space-between;align-items:center}
     .poster-contact-title>span{font-weight:400;transition:transform .3s}
@@ -206,7 +206,7 @@
     .poster-links a:last-child{border-right:0}.poster-links a:hover{background:var(--ink);color:var(--paper)}
     .poster-legal{display:flex;justify-content:space-between;gap:20px;padding-top:22px;font-size:9px}
     @media(max-width:900px){.poster-stamp{min-height:150px}.poster-word{padding:22px 12px 16px}.poster-hello{padding:18px}.poster-contact{padding:20px 15px}.poster-faces{padding:20px 12px;gap:7px}.poster-email{font-size:12px}.poster-links a{padding:16px;font-size:13px}}
-    @media(max-width:600px){.poster-see{font-size:15vw;padding:17px 9px 12px}.poster-hello{font-size:6.5vw;gap:5px;padding:12px}.poster-hello .arrow{font-size:20px;margin:0}.poster-stamp{min-height:103px}.poster-stamp img{width:62px;left:calc(50% - 31px)}.poster-out{font-size:11.4vw;padding:14px 10px 10px}.poster-contact{grid-column:1/-1;border-right:0;padding:20px 14px;gap:9px}.poster-contact-title{font-size:37px}.poster-contact .meta{font-size:8px}.poster-faces{grid-column:1/-1;padding:18px 14px;gap:14px}.poster-faces>img,.poster-smiley{width:42px;height:42px}.poster-links{grid-template-columns:repeat(2,1fr)}.poster-links a{padding:14px;font-size:12px}.poster-links a:nth-child(2){border-right:0}.poster-links a:nth-child(-n+2){border-bottom:1px solid var(--poster-line)}.poster-legal{font-size:7px;gap:10px;align-items:center}.poster-legal span:nth-child(2){display:none}}
+    @media(max-width:600px){.poster-see{font-size:15vw;padding:17px 9px 12px}.poster-hello{font-size:6.5vw;gap:5px;padding:12px}.poster-hello .arrow{font-size:20px;margin:0}.poster-stamp{min-height:103px}.poster-stamp img{width:62px;left:calc(50% - 31px)}.poster-out{font-size:9.7vw;padding:14px 9px 10px}.poster-contact{grid-column:1/-1;border-right:0;padding:20px 14px;gap:9px}.poster-contact-title{font-size:37px}.poster-contact .meta{font-size:8px}.poster-faces{grid-column:1/-1;padding:18px 14px;gap:14px}.poster-faces>img,.poster-smiley{width:42px;height:42px}.poster-links{grid-template-columns:repeat(2,1fr)}.poster-links a{padding:14px;font-size:12px}.poster-links a:nth-child(2){border-right:0}.poster-links a:nth-child(-n+2){border-bottom:1px solid var(--poster-line)}.poster-legal{font-size:7px;gap:10px;align-items:center}.poster-legal span:nth-child(2){display:none}}
 
     .poster-stamp{display:flex;align-items:center;justify-content:center}
     .poster-os{display:block;font-family:'Manufacturing Consent',serif;font-size:clamp(90px,13vw,200px);font-weight:400;line-height:1.1;letter-spacing:-.06em;padding-right:.06em;color:var(--ink);transform:rotate(-8deg);transition:transform .4s var(--ease)}
@@ -342,7 +342,7 @@
   </style>
   <link rel="stylesheet" href="assets/css/title-entrance.css">
   <script src="assets/js/title-entrance.js?v=reel-nav-staging" defer></script>
-  <link rel="stylesheet" href="assets/css/hero-loading-v5.css?v=reel-nav-staging">
+  <link rel="stylesheet" href="assets/css/hero-loading-v5.css?v=circular-scroll">
   <script src="assets/js/hero-loading-v5.js?v=playback-catchup"></script>
   <script id="hero-vimeo-sdk" src="https://player.vimeo.com/api/player.js" async onerror="this.dataset.failed='true'"></script>
   <script src="assets/js/hero-choreography-v5.js?v=full-reel" defer></script>
@@ -419,8 +419,8 @@
     <div class="footer-poster">
       <div class="poster-word poster-see" aria-hidden="true"><span>SEE YOU</span></div>
       <a class="poster-hello" href="mailto:hello@obskura.us"><span>Say <em class="serif">hey.</em></span><span class="arrow" aria-hidden="true">↗</span></a>
-      <div class="poster-stamp" aria-hidden="true"><span class="poster-os">OS</span></div>
       <div class="poster-word poster-out" aria-hidden="true"><span>OUT THERE.</span></div>
+      <div class="poster-stamp" aria-hidden="true"><span class="poster-os">OS</span></div>
       <a class="poster-contact" href="mailto:hello@obskura.us"><span class="meta">Got something coming up?</span><span class="poster-contact-title">Let’s talk. <span aria-hidden="true">↗</span></span><span class="poster-email">hello@obskura.us</span></a>
       <div class="poster-faces" aria-hidden="true"><img src="assets/svg/ObskuraWhite150ppi-05.png" alt="" loading="lazy"><img class="poster-smiley" src="assets/images/smiley-dripping.png" alt="" loading="lazy"><img class="poster-smiley smiley-filled" src="assets/images/smiley-black-v2.png" alt="" loading="lazy"><img class="poster-smiley smiley-outline" src="assets/images/smiley-outline-x-eyes-solid.png" alt="" loading="lazy"><img src="assets/svg/ObskuraWhite150ppi-05.png" alt="" loading="lazy"></div>
       <nav aria-label="Footer links" class="poster-links"><a href="works-concept-v5.html">Work <span aria-hidden="true">↗</span></a><a href="gallery.html">Gallery <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/obskurastudios" rel="noopener noreferrer" target="_blank">Instagram <span aria-hidden="true">↗</span></a><a href="https://www.tiktok.com/@obskurastudios" rel="noopener noreferrer" target="_blank">TikTok <span aria-hidden="true">↗</span></a><a href="https://www.youtube.com/@obskurastudios" rel="noopener noreferrer" target="_blank">YouTube <span aria-hidden="true">↗</span></a><a class="myspace-easter-egg" href="#after-hours">Myspace <span aria-hidden="true">↗</span></a></nav>

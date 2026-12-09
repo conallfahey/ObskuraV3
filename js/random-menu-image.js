@@ -39,12 +39,17 @@ document.addEventListener('DOMContentLoaded', function() {
         return photoImages[randomIndex];
     }
     
-    // Set the random image as the background for the menu item map
+    // Fetch and decode the selected photo while the menu is still closed.
     const menuItemMap = document.querySelector('.menuUzi__item-map');
-    if (menuItemMap) {
-        const randomImage = getRandomImage();
-        menuItemMap.style.backgroundImage = `url(${randomImage})`;
+    if (!menuItemMap) return;
+
+    const image = new Image();
+    image.src = getRandomImage();
+    image.decode().then(() => {
+        menuItemMap.style.backgroundImage = `url("${image.src}")`;
         menuItemMap.style.backgroundPosition = 'center center';
         menuItemMap.style.opacity = '0.85';
-    }
+    }, () => {
+        // Keep the CSS background if the selected photo fails to load.
+    });
 });

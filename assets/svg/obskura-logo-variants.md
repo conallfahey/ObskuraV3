@@ -11,4 +11,4 @@ All variants use the same curves, centered dots, and palette. Only the dark stro
 
 The homepage nav uses the original white artwork, `ObskuraWhite150ppi-05.png`, in a 42px desktop / 37px mobile image box. Its transparent padding makes the visible mark smaller than the box. Other light-background navigation uses the compact dark SVG. `obskura-logo-code.svg` is the initial code-drawn standard-weight version.
 
-Use the original artwork for primary branding. The four optical SVGs are digital utility variants. See `/brand-guide` for background selection, clear space, typography, and marketing examples.
+Use the original artwork for primary branding. The four optical SVGs are digital utility variants. See `/brand-bible` for background selection, clear space, typography, and marketing examples.
