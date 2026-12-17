@@ -16,6 +16,9 @@ const pages = [
   ["brand-bible.html", "brand-bible.html", "/brand-bible"],
   ["proposal-template.html", "proposal-template.html", "/proposal-template"],
 ];
+const unlistedPages = [
+  ["outputs/email-signature/obskura-email-signature.html", "team-signatures.html", "/team-signatures"],
+];
 const routes = new Map(pages.map(([source, , route]) => [source, route]));
 routes.set("gallery.html", "/#archive");
 const seen = new Set();
@@ -110,7 +113,7 @@ await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 // The social carousel constructs media URLs at runtime.
 await includeTree("assets/socials");
-for (const [source, filename, route] of pages) {
+for (const [source, filename, route] of [...pages, ...unlistedPages]) {
   let html = await normalizeAssets(await readFile(path.join(root, source), "utf8"), source);
   html = html.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, "");
   html = html.replace("</head>", `<link rel="canonical" href="https://obskura.us${route}">\n</head>`);
@@ -149,4 +152,4 @@ await writeFile(path.join(output, "robots.txt"), "User-agent: *\nAllow: /\nSitem
 await writeFile(path.join(output, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([, , route]) => `<url><loc>https://obskura.us${route}</loc></url>`).join("")}</urlset>`);
 await mkdir(path.join(root, ".cloudflare"), { recursive: true });
 await writeFile(path.join(root, ".cloudflare/site-manifest.json"), JSON.stringify(manifest, null, 2));
-console.log(`Built ${pages.length} pages and ${manifest.length} assets (${(manifest.reduce((sum, file) => sum + file.bytes, 0) / 1024 ** 2).toFixed(1)} MiB) for obskura.us.`);
+console.log(`Built ${pages.length + unlistedPages.length} pages and ${manifest.length} assets (${(manifest.reduce((sum, file) => sum + file.bytes, 0) / 1024 ** 2).toFixed(1)} MiB) for obskura.us.`);

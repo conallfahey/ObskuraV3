@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
-const files = ["index.html", "works.html", "team.html", "socials.html", "case-studies.html", "strategies.html", "brand-bible.html", "proposal-template.html"];
+const files = ["index.html", "works.html", "team.html", "socials.html", "case-studies.html", "strategies.html", "brand-bible.html", "proposal-template.html", "team-signatures.html"];
 const githubPages = process.argv.includes("--github-pages");
 const pagePath = file => githubPages && file !== "index.html" ? `${file.slice(0, -5)}/index.html` : file;
 const routes = new Map(files.map(file => [file === "index.html" ? "/" : `/${file.slice(0, -5)}${githubPages ? "/" : ""}`, pagePath(file)]));
@@ -15,7 +15,12 @@ for (const file of files) {
   assert(!/(?:index|works|team|socials)-concept-v5\.html|social-(?:cases|strategies)-v5\.html/.test(html), `${file}: old preview URL`);
   assert(html.includes('href="https://obskura.us'), `${file}: missing canonical`);
   const menu = html.match(/<div class="mainmenuUzi">([\s\S]*?)<\/div>/)?.[1];
-  if (file === "brand-bible.html") {
+  if (file !== "team-signatures.html") {
+    assert(!/href=["'][^"']*\/team-signatures\b/.test(html), `${file}: unexpected link to the signature kit`);
+  }
+  if (file === "team-signatures.html") {
+    assert(html.includes('<meta name="robots" content="noindex">'), `${file}: missing noindex`);
+  } else if (file === "brand-bible.html") {
     assert(html.includes('aria-label="Brand Bible chapters"'), `${file}: missing guide navigation`);
     assert(html.includes('id="eyebrow"'), `${file}: missing H1 eyebrow guide`);
   } else if (file === "proposal-template.html") {
@@ -52,4 +57,5 @@ async function checkFiles(directory) {
   }
 }
 await checkFiles(root);
+assert(!(await readFile(path.join(root, "sitemap.xml"), "utf8")).includes("/team-signatures"), "Signature kit listed in sitemap");
 console.log(`Checked ${files.length} production pages, ${checked} local links/assets, inline JavaScript, navigation, and asset limits.`);

@@ -36,7 +36,13 @@ for (const file of pages) {
     .replace(/href="(\/[^"\s]*)"/g, (_, route) => `href="${directoryRoute(route)}"`);
   const target = file === "index.html" ? file : `${file.slice(0, -5)}/index.html`;
   await write(target, html);
-  if (target !== file) aliases.push([`/${file}`, `/${file.slice(0, -5)}`]);
+  if (target !== file) {
+    if (html.includes('<meta name="robots" content="noindex">')) {
+      await rm(path.join(output, file));
+    } else {
+      aliases.push([`/${file}`, `/${file.slice(0, -5)}`]);
+    }
+  }
 }
 
 for (const [from, to] of new Map(aliases.map(([from, to]) => [from, to]))) {

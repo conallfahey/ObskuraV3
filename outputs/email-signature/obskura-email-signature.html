@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Obskura team signatures</title>
+  <style>
+    body { margin: 0; background: #ece9e1; color: #151613; font: 15px/1.5 Arial, sans-serif; }
+    main { box-sizing: border-box; width: min(100%, 560px); margin: 6vh auto; padding: 0 16px 24px; }
+    h1 { margin: 0 0 16px; font-size: 29px; line-height: 34px; letter-spacing: -.04em; }
+    label { display: block; font-size: 13px; }
+    select, input { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 8px; background: #fff; color: #151613; border: 1px solid #a7a59b; font: inherit; }
+    details { margin: 10px 0 16px; }
+    summary { cursor: pointer; }
+    .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 8px; margin-top: 8px; }
+    .theme { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+    .theme input { width: auto; margin: 0; }
+    .preview { background: #fff; color: #151613; border: 1px solid #c7c5bc; }
+    .preview[data-dark] { background: #232321; color: #f4f1e9; border-color: #232321; }
+    #signature { box-sizing: border-box; padding: 16px 12px; }
+    #signature a { color: inherit; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; }
+    button { padding: 9px 13px; border: 0; background: #151613; color: #fff; font: inherit; cursor: pointer; }
+    a { color: inherit; }
+    p { margin: 8px 0 0; }
+    #status:empty { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Obskura team signatures</h1>
+    <label>Team member
+      <select id="member"></select>
+    </label>
+    <details>
+      <summary>Edit signature details</summary>
+      <div class="fields">
+        <label>Display name<input id="name" maxlength="70"></label>
+        <label>Email (optional)<input id="email" type="email" maxlength="120"></label>
+        <label>Phone (optional)<input id="phone" type="tel" maxlength="30"></label>
+        <label>Location<input id="location" maxlength="40"></label>
+      </div>
+    </details>
+    <label class="theme"><input type="checkbox" id="dark"> Dark preview</label>
+    <div class="preview">
+      <div id="signature">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+          <tr>
+            <td width="76" valign="top" style="width:76px;vertical-align:top;">
+              <img id="mark" width="76" height="76" alt="Obskura logo" style="display:block;width:76px;height:76px;border:0;">
+            </td>
+            <td valign="top" style="padding:0 0 0 12px;vertical-align:top;overflow-wrap:anywhere;">
+              <img id="strip" width="60" height="4" alt="" style="display:block;width:60px;height:4px;border:0;">
+              <div id="signature-name" style="padding-top:5px;font:bold 23px/26px Arial,sans-serif;letter-spacing:-1px;"></div>
+              <div style="font:11px/16px 'Courier New',monospace;letter-spacing:.35px;"><a href="https://obskurastudios.com/" style="text-decoration:underline;">OBSKURA STUDIOS</a></div>
+              <div id="contacts" style="padding-top:4px;font:12px/17px Arial,sans-serif;">
+                <div id="email-line"><a id="email-link" style="text-decoration:underline;"></a></div>
+                <div id="location-line"><a id="phone-link" style="text-decoration:underline;"></a><span id="separator"> · </span><span id="signature-location"></span></div>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" id="copy">Copy signature</button>
+      <a id="download" download="obskura-signature-mark.png">Download logo tile</a>
+      <a id="download-strip" download="obskura-signature-strip.png">Download color strip</a>
+    </div>
+    <p>Paste into your email app’s signature settings. If the graphics are missing after you paste, use the editor’s Insert image control to upload the PNGs.</p>
+    <p id="status" role="status"></p>
+  </main>
+  <script>
+    const brandImage = 'data:image/png;base64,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';
+    const brandStrip = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAAICAIAAAC9JKxEAAAAM0lEQVR42mM07NzKMBBg2c7sAbFXtkdjQOxlYhgFowE9GtCjYDSgRwN6NKBHwWhADyMAAFXkBBrGV04AAAAAAElFTkSuQmCC';
+    const roster = {
+      'conall': { name: 'Conall Fahey', email: 'conall@obskurastudios.com', phone: '(630) 728-8536' },
+      'teddy': { name: 'Teddy D', email: 'teddy@obskurastudios.com' },
+      'jackson': { name: 'Jackson D' },
+      'jack': { name: 'Jack J' },
+      'brenna': { name: 'Brenna Heth' },
+      'zack': { name: 'Zack B' },
+      'ben': { name: 'Ben H' },
+      'michael': { name: 'Michael S' },
+      'alexandra': { name: 'Alexandra Nelson' },
+      'max': { name: 'Max P' },
+      'alek': { name: 'Alek W' }
+    };
+
+    const get = id => document.getElementById(id);
+    const member = get('member');
+    const fields = ['name', 'email', 'phone', 'location'];
+    const signature = document.querySelector('#signature table');
+    const status = get('status');
+
+    function signatureImage(path, embeddedImage) {
+      return window.location.protocol === 'https:' ? new URL(path, window.location.origin).href : embeddedImage;
+    }
+
+    get('mark').src = signatureImage('/outputs/email-signature/obskura-signature-mark.png', brandImage);
+    get('download').href = brandImage;
+    get('strip').src = signatureImage('/outputs/email-signature/obskura-signature-strip.png', brandStrip);
+    get('download-strip').href = brandStrip;
+    for (const [id, person] of Object.entries(roster)) {
+      member.add(new Option(person.name, id));
+    }
+
+    function updateLink(id, value, href) {
+      const link = get(id);
+      link.textContent = value;
+      if (href) link.href = href;
+      else link.removeAttribute('href');
+      link.hidden = !value;
+    }
+
+    function render() {
+      const name = get('name').value.trim() || roster[member.value].name;
+      const email = get('email').validity.valid ? get('email').value.trim() : '';
+      const phone = get('phone').value.trim();
+      const location = get('location').value.trim();
+      const digits = phone.replace(/\D/g, '');
+      const dialingNumber = digits.length === 10 ? '+1' + digits : phone.startsWith('+') ? '+' + digits : digits;
+
+      get('signature-name').textContent = name;
+      updateLink('email-link', email, email && 'mailto:' + email);
+      updateLink('phone-link', phone, dialingNumber && 'tel:' + dialingNumber);
+      get('signature-location').textContent = location;
+      get('separator').hidden = !(phone && location);
+      get('email-line').hidden = !email;
+      get('location-line').hidden = !(phone || location);
+      get('contacts').hidden = !(email || phone || location);
+      status.textContent = '';
+
+      return [name, 'Obskura Studios', email, [phone, location].filter(Boolean).join(' · ')]
+        .filter(Boolean).join('\n');
+    }
+
+    function loadMember() {
+      const id = window.location.hash.slice(1);
+      member.value = Object.hasOwn(roster, id) ? id : 'conall';
+      const person = roster[member.value];
+      for (const key of fields) get(key).value = person[key] ?? (key === 'location' ? 'Chicago, IL' : '');
+      render();
+    }
+
+    member.addEventListener('change', () => {
+      window.location.hash = member.value;
+      loadMember();
+    });
+    window.addEventListener('hashchange', loadMember);
+    for (const key of fields) get(key).addEventListener('input', render);
+    get('dark').addEventListener('change', event => {
+      document.querySelector('.preview').toggleAttribute('data-dark', event.target.checked);
+    });
+
+    get('copy').addEventListener('click', async () => {
+      const plainText = render();
+      const markup = signature.cloneNode(true);
+      markup.querySelectorAll('[hidden]').forEach(element => element.remove());
+      markup.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([markup.outerHTML], { type: 'text/html' }),
+          'text/plain': new Blob([plainText], { type: 'text/plain' })
+        })]);
+        status.textContent = 'Signature copied.';
+      } catch {
+        const range = document.createRange();
+        range.selectNode(signature);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Signature selected. Press Ctrl+C or Command+C to copy it.';
+      }
+    });
+
+    loadMember();
+  </script>
+</body>
+</html>
